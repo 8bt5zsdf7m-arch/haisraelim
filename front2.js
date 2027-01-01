@@ -1,0 +1,14 @@
+// front2.js – the way in: one game, one button, the real city behind it
+'use strict';
+{const h=$('title');for(const id of['cont','play','open','surv','arena'])$(id)&&($(id).hidden=true,$(id).style.setProperty('display','none','important'));$('rpb').textContent='לשחק';const p=h.querySelector('p');if(p)p.textContent='נתניה, רחוב רזיאל. תבחר מי להיות, ותבנה לעצמך שם.';
+ const st=document.createElement('style');st.textContent='#title #rpb{font-size:22px;min-height:60px;padding:0 46px}#fpst{display:none}#title span{background:linear-gradient(0deg,rgba(6,9,12,.82),rgba(6,9,12,.15) 55%,transparent)!important}';document.head.append(st);
+ const b=el('button','alt','מסך מלא');b.onclick=()=>{const d=document.documentElement;(document.fullscreenElement?document.exitFullscreen():d.requestFullscreen?.({navigationUI:'hide'}))?.catch?.(()=>{b.textContent='פתח את הקישור בלשונית משלו למסך מלא'})};if(document.documentElement.requestFullscreen&&!touch)$('set0').after(b);
+ const c0=titleCam;titleCam=function(){if(!TW.mall||$('rpcs').classList.contains('on'))return c0();const a=G.t*.035,x=TW.mall[0]+Math.cos(a)*62,z=TW.mall[1]-20+Math.sin(a)*48,y=hAt(TW.mall[0],TW.mall[1])+27+Math.sin(G.t*.05)*4,d=norm([TW.mall[0]-x,-22,TW.mall[1]-20-z]);return M.look([x,y,z],d)};
+ const e0=Ops.env;Ops.env=function(dt,s){if(G.state=='title'&&!$('rpcs').classList.contains('on')){G.rp=true;Wx.cov=.35;Wx.fg=.0007;Wx.wet=0;SUN[0]=.62;SUN[1]=.42;SUN[2]=.50;const l=len(SUN);for(let i=0;i<3;i++)SUN[i]/=l}const r=e0.call(this,dt,s);if(G.state=="title")R.exp=Math.min(R.exp,.84);return r};
+ const w0=worldDraw;worldDraw=function(dt){if(G.state!='title')return w0(dt);for(const c of TW.park.slice(0,60)){const m=Me['v_'+(c.t||'sedan')];if(!m||hyp(c.x-R.cam[0],c.z-R.cam[2])>150)continue;const B=M.all(M.t(c.x,hAt(c.x,c.z),c.z),M.ry(c.yaw)),o=[B];m.wp.forEach(w=>o.push(M.all(B,M.t(...w))));R.draws.push({m,b:o,r:3.4,p:[c.x,hAt(c.x,c.z)+.7,c.z],pal:TPAL[(c.x|0)%8]||TPAL[0]})}}}
+
+// how smooth it really runs: frames a second, the slow 1%, and which half of the work was slow. Sent with the position, numbers only
+const Perf={a:[],t:0,l:0,w:0,r:0,o:[],lt:0,
+ add(ms){if(G.state!='play'||document.hidden){this.l=0;return}this.a.push(ms);if(ms>40)this.lt++;if(this.a.length>=900){const b=this.a.slice().sort((x,y)=>x-y),s=b.reduce((p,c)=>p+c,0);this.o=[Math.round(1000*b.length/s),Math.round(b[b.length*.99|0]),Math.round(b[b.length-1]),+this.w.toFixed(1),+this.r.toFixed(1),this.lt,G.q,Math.round(R.w),document.pointerLockElement?1:0];this.a=[];this.w=this.r=this.lt=0}}};
+{const t0=tick;tick=function(dt){const s=performance.now();t0(dt);Perf.w=Math.max(Perf.w,performance.now()-s)};const r0=R.render;R.render=function(...a){const s=performance.now(),v=r0.apply(this,a);if(!this.nr)Perf.r=Math.max(Perf.r,performance.now()-s);return v};
+ let l=0;const f=t=>{if(l)Perf.add(t-l);l=t;requestAnimationFrame(f)};requestAnimationFrame(f)}
