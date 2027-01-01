@@ -1,7 +1,7 @@
 // srv.js – the server by name: who is in, the link everybody can use, quiet for who disturbs, and where the map comes from
 'use strict';
 const Srv={mute:new Set(),
- text(){if(Web.on)return Net.on?`${SRV}: ${Net.list().length+1} שחקנים`:SRV+': '+(Web.st||'מתחבר...');return Net.on?(Net.list().length?`${Net.list().length+1} שחקנים`:'הזמן חברים'):'לשרת '+SRV},
+ text(){if(Web.on)return Net.on?SRV+': '+(Net.list().length?`${Net.list().length+1} שחקנים`:'שחקן אחד'):SRV+': '+(Web.st||'מתחבר...');return Net.on?(Net.list().length?`${Net.list().length+1} שחקנים`:'הזמן חברים'):'לשרת '+SRV},
  // one plain filter for the open chat
  bad:/(זונ[הו]|שרמוט|בן ?זונ|כוס ?אמ|מניאק|קוקסינל|fuck|nigg|cunt|whore)/gi,clean:t=>t.replace(/(https?:\/\/|www\.)\S+/gi,'[קישור]').replace(Srv.bad,m=>'*'.repeat(m.length))};
 {const i0=Online.invite;Online.invite=async function(){const t='בוא לשחק איתי בשרת '+SRV+': '+SITE0;let ok=0;try{if(touch&&navigator.share){await navigator.share({text:t});return}}catch(e){if(e?.name=='AbortError')return}try{await navigator.clipboard.writeText(t);ok=1}catch(e){}
@@ -11,3 +11,6 @@ const Srv={mute:new Set(),
  const s0=Net.say;Net.say=function(n,t,me){if(n&&Srv.mute.has(n))return;return s0.call(this,n,n&&n!==RP.name?Srv.clean(String(t)):t,me)};
  const b=$('onb');if(b){let k='';setInterval(()=>{const v=G.rp&&G.state=='play'&&!RP.jail,s=v?Srv.text():'';if(s!=k||b.textContent!=s){k=s;b.textContent=s;b.style.display=s?'':'none'}},250)}
  const T=$('title');if(T){const c=document.createElement('small');c.id='crd';c.dir='rtl';c.textContent=(Web.on?'שרת '+SRV+', עד 24 שחקנים בעיר. החיבור ישיר בין השחקנים, ולכן כתובת ה־IP שלך גלויה טכנית למחשבים שלהם. ':'')+'מפה: © OpenStreetMap contributors, ODbL. משחק מקורי, לא קשור לחברות או למותגים.';const s=document.createElement('style');s.textContent='#crd{display:block;max-width:640px;margin-top:10px;font-size:13px;line-height:1.35;opacity:.72}';document.head.append(s);($('igb')?.parentNode||T).append(c)}}
+
+// nobody knocks on the window of a moving aircraft
+{const b0=RP.bust;RP.bust=function(...a){if(P.jet&&(P.jet.v>3||!P.jet.g)){this.arr=0;return}return b0.apply(this,a)};const k0=Law.check;Law.check=function(dt){if(P.jet||P.para)return;return k0.call(this,dt)}}
